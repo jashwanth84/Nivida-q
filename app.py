@@ -31,8 +31,9 @@ def chat():
         return jsonify({"error": "Missing 'prompt' in request body"}), 400
 
     image_path = data.get("image_path")
+    max_tokens = data.get("max_tokens", 1024)
     try:
-        result = call_api(prompt, image_path=image_path)
+        result = call_api(prompt, image_path=image_path, max_tokens=max_tokens)
     except Exception as exc:
         return jsonify({"error": str(exc)}), 500
 
