@@ -16,4 +16,6 @@ COPY . .
 RUN python setup.py build_ext --inplace
 
 # Shell form so $PORT is expanded at container start (Render sets this env var)
-CMD gunicorn --bind 0.0.0.0:$PORT app:app
+# --timeout 120: LLM responses (esp. with large max_tokens) can take a while;
+# the gunicorn default of 30s is too short and causes generic 500s.
+CMD gunicorn --bind 0.0.0.0:$PORT --timeout 120 --workers 1 app:app

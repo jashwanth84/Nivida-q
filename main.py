@@ -57,7 +57,9 @@ def call_api(prompt: str, image_path: str | None = None):
     }
     payload = build_payload(prompt, image_path)
 
-    response = requests.post(INVOKE_URL, headers=headers, json=payload, stream=STREAM)
+    response = requests.post(
+        INVOKE_URL, headers=headers, json=payload, stream=STREAM, timeout=110
+    )
     response.raise_for_status()
 
     if STREAM:
