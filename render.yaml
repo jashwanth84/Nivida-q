@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: nvidia-qwen-web
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: NVIDIA_API_KEY
+        sync: false   # set this secret manually in the Render dashboard
